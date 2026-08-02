@@ -632,7 +632,11 @@ async function triggerScan(){
   btn.textContent='⏳ Scanning...';
   btn.disabled=true;
 
-  // Try API endpoint if server is running
+  const isTrueOffline = window.location.protocol==='file:' || window.location.protocol==='content:' || window.location.hostname === '';
+  const isGithubPages = window.location.hostname.includes('github.io');
+  const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '';
+
+  // Try API endpoint if server is running (localhost case)
   const apiUrls=[`/api/scan?universe=${uni}`, `/api/scan?universe=${uni}&workers=20`, `http://localhost:8000/api/scan?universe=${uni}`];
 
   for(let api of apiUrls){
@@ -643,46 +647,53 @@ async function triggerScan(){
         openModal(`<p>✅ Scan triggered via server API!</p><p>Universe: <b>${uni}</b></p><p>Status: ${data.status||'started'}</p><p>Dashboard will auto-refresh every 30s. Wait 20sec-5min depending on universe size.</p><code>Scanning ${data.total||''} tickers...</code>`);
         btn.textContent='⚡ Scan Now';
         btn.disabled=false;
-        // poll for updates
         setTimeout(loadData, 5000);
         return;
       }
     }catch(e){ /* try next */ }
   }
 
-  // Fallback: show instructions modal (but dashboard still works offline)
+  // Fallback modals based on context
   btn.textContent='⚡ Scan Now';
   btn.disabled=false;
 
-  const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent) || window.location.protocol==='file:' || window.location.protocol==='content:';
-  
-  if(isMobile){
+  if(isTrueOffline){
     openModal(`
-      <p><b>Mobile offline mode detected.</b> The Scan Now button needs a server to run Python.</p>
-      <p><b>Your dashboard is working offline</b> with ${allData.length} stocks embedded - you can filter by price range etc. right now!</p>
-      <p><b>To scan ALL 6,924 stocks live:</b></p>
-      <p>1. On your computer/server run:</p>
+      <p><b>📱 Offline file mode detected</b> (<code>${window.location.protocol}</code>). Browsers can't run Python from a file.</p>
+      <p><b>Your dashboard is working offline</b> with ${allData.length} stocks embedded - filter by price range etc. works now!</p>
+      <p><b>To enable live Scan Now:</b></p>
+      <p>1. On computer run:</p>
       <code>python server.py</code>
-      <p>2. Then open <code>http://YOUR_IP:8000</code> on your phone</p>
-      <p>OR for local scan on computer:</p>
-      <code>python full_market_scanner.py --universe ${uni} --workers 30</code>
-      <code>python build_dashboard.py</code>
-      <p>Then re-open this file.</p>
-      <p>Current data: Universe ${uni} embedded with ${allData.length} stocks - fully functional offline!</p>
+      <p>2. Then on phone open <code>http://YOUR_PC_IP:8000</code></p>
+      <p>Current: Universe ${uni} embedded with ${allData.length} stocks - fully functional offline!</p>
+    `);
+  } else if(isGithubPages){
+    openModal(`
+      <p><b>🌐 GitHub Pages Online Mode</b> - You're live at <code>${window.location.hostname}</code></p>
+      <p><b>Good news:</b> Your dashboard auto-scans every 30 minutes via GitHub Actions - no server needed!</p>
+      <p>Last scan: ${allData.length} stocks (auto-updated)</p>
+      <p><b>How it works online:</b></p>
+      <ul style="text-align:left; margin:8px 0; padding-left:16px;">
+        <li>Every 30 min, GitHub Actions runs <code>full_market_scanner.py</code> in cloud</li>
+        <li>Auto-commits <code>latest_report.json</code> + rebuilds dashboard</li>
+        <li>GitHub Pages auto-updates - you just refresh!</li>
+      </ul>
+      <p><b>Want instant scan now on GitHub?</b></p>
+      <p>Go to repo <a href="https://github.com/nixkjustus/Stock-market-trader/actions" target="_blank" style="color:var(--blue)">Actions tab -> Run workflow</a> -> Manual trigger</p>
+      <p><b>For FULL live local scanning (6,924 stocks):</b></p>
+      <code>python server.py</code><br><code>http://YOUR_IP:8000</code> - then Scan Now truly runs Python live
+      <p style="margin-top:8px;"><b>Current online data:</b> ${allData.length} stocks, universe ${uni} - all filters working!</p>
     `);
   } else {
     openModal(`
-      <p>Scan for <b>${uni}</b> must run in terminal (browsers can't run Python directly).</p>
-      <p><b>Fastest way (server + live button):</b></p>
+      <p>Scan for <b>${uni}</b> on <b>${window.location.hostname}</b></p>
+      <p><b>To make Scan Now work live:</b></p>
       <code>python server.py</code>
-      <p>Then dashboard at <code>http://localhost:8000</code> Scan Now will actually work!</p>
+      <p>Then open <code>http://localhost:8000</code> - Scan Now will trigger Python via /api/scan</p>
       <p><b>Or direct scan:</b></p>
-      <code>python full_market_scanner.py --universe ${uni} --workers 30</code>
+      <code>python full_market_scanner.py --universe ${uni} --workers 30</code><br>
       <code>python build_dashboard.py</code>
-      <p>For ALL stocks (6,924):</p>
-      <code>python full_market_scanner.py --universe all_common --workers 30</code>
-      <p>This takes ~3-5 minutes. After scan, run <code>python build_dashboard.py</code> to embed new data into mobile.html for offline use.</p>
-      <p>Current report: ${allData.length} stocks loaded and filterable now!</p>
+      <p>Current: ${allData.length} stocks loaded - filters fully functional!</p>
     `);
   }
 }
