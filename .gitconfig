@@ -1,0 +1,7 @@
+[credential]
+	helper = store
+[user]
+	email = trader@protrader.ai
+	name = ProTrader AI Bot
+[init]
+	defaultBranch = main

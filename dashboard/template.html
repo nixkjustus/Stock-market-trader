@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProTrader AI - Full Market Scanner v2.1</title>
+<title>ProTrader AI - Full Market Scanner v2.2 Online Fixed</title>
 <style>
   :root {
     --bg: #060a14; --card: #10182f; --card2: #162040; --card3:#1c2a52;
@@ -151,7 +151,7 @@
 </div>
 
 <header>
-  <div class="logo">PRO<span>TRADER</span> AI <span class="badge-live">FULL MARKET</span> <span style="font-size:12px; font-weight:600; color:var(--muted)">v2.1 Fixed Mobile</span></div>
+  <div class="logo">PRO<span>TRADER</span> AI <span class="badge-live">FULL MARKET</span> <span style="font-size:12px; font-weight:600; color:var(--muted)">v2.2 Online Fixed</span></div>
   <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
     <div class="universe-selector">
       <select id="universeSelect">
@@ -169,6 +169,7 @@
       <span id="lastUpdate">Loading...</span>
       <span>Next: <span id="countdown" style="color:var(--blue); font-weight:800; font-family:monospace">--:--</span></span>
       <span id="offlineBadge" style="display:none; background:var(--yellow); color:#000; padding:2px 6px; border-radius:4px; font-weight:800;">OFFLINE MODE</span>
+      <span id="onlineBadge" style="display:none; background:var(--green); color:#000; padding:2px 6px; border-radius:4px; font-weight:800;">ONLINE MODE</span>
     </div>
   </div>
 </header>
@@ -502,48 +503,110 @@ async function tryFetchJson(url){
 }
 
 async function loadData(){
-  const urlsToTry=[
-    './latest_report.json',
-    '../latest_report.json',
-    '/latest_report.json',
-    'latest_report.json',
-    window.location.origin + '/latest_report.json'
-  ];
-  const statusUrls=[
-    './dashboard_status.json',
-    '../dashboard_status.json',
-    '/dashboard_status.json',
-    'dashboard_status.json'
-  ];
+  // Detect GitHub Pages repo base: /<repo>/...
+  const pathname = window.location.pathname;
+  const pathParts = pathname.split('/').filter(Boolean);
+  const repoName = pathParts.length >= 1 ? pathParts[0] : '';
+  const isGithubPages = window.location.hostname.includes('github.io');
+  
+  // Build smart URLs for both local and GitHub Pages
+  const urlsToTry = [];
+  const statusUrls = [];
+  
+  // Common relative
+  urlsToTry.push('./latest_report.json');
+  urlsToTry.push('../latest_report.json');
+  urlsToTry.push('latest_report.json');
+  urlsToTry.push('../../latest_report.json');
+  
+  statusUrls.push('./dashboard_status.json');
+  statusUrls.push('../dashboard_status.json');
+  statusUrls.push('dashboard_status.json');
+  statusUrls.push('../../dashboard_status.json');
+  
+  // GitHub Pages aware: /REPO_NAME/latest_report.json
+  if (isGithubPages && repoName) {
+    urlsToTry.push(`/${repoName}/latest_report.json`);
+    urlsToTry.push(window.location.origin + `/${repoName}/latest_report.json`);
+    urlsToTry.push(`/${repoName}/../latest_report.json`);
+    statusUrls.push(`/${repoName}/dashboard_status.json`);
+    statusUrls.push(window.location.origin + `/${repoName}/dashboard_status.json`);
+    
+    // Also try absolute with repo for deep paths
+    if (pathParts.length >= 2) {
+      urlsToTry.push(`/${repoName}/latest_report.json`);
+    }
+  }
+  
+  // Absolute fallbacks
+  urlsToTry.push('/latest_report.json');
+  urlsToTry.push(window.location.origin + '/latest_report.json');
+  // Direct main branch raw fallback via jsdelivr? Try origin /Stock-market-trader/
+  urlsToTry.push('https://nixkjustus.github.io/Stock-market-trader/latest_report.json');
+  
+  statusUrls.push('/dashboard_status.json');
+  statusUrls.push('https://nixkjustus.github.io/Stock-market-trader/dashboard_status.json');
+  
+  // Remove duplicates
+  const uniqueUrls = [...new Set(urlsToTry)];
+  const uniqueStatusUrls = [...new Set(statusUrls)];
 
-  // Try embedded first if fetch fails quickly
   let report=null, status=null;
-  let fetched=false;
 
-  for(let url of urlsToTry){
+  for(let url of uniqueUrls){
     try{
+      console.log('Trying report URL', url);
       report=await tryFetchJson(url);
-      console.log('Fetched report from', url);
-      fetched=true;
+      console.log('✅ Fetched report from', url, 'stocks:', report.results?.length);
       break;
-    }catch(e){ /* try next */ }
+    }catch(e){ console.log('❌ Failed', url, e.message); }
   }
 
-  for(let url of statusUrls){
-    try{ status=await tryFetchJson(url); break; }catch(e){}
+  for(let url of uniqueStatusUrls){
+    try{ status=await tryFetchJson(url); console.log('Fetched status from', url); break; }catch(e){}
+  }
+
+  const offlineBadge = document.getElementById('offlineBadge');
+  const onlineBadgeId = 'onlineBadge';
+  let onlineBadge = document.getElementById(onlineBadgeId);
+  if (!onlineBadge) {
+    onlineBadge = document.createElement('span');
+    onlineBadge.id = onlineBadgeId;
+    onlineBadge.style.cssText = 'display:none; background:#00e676; color:#000; padding:2px 6px; border-radius:4px; font-weight:800; margin-left:6px;';
+    onlineBadge.textContent = 'ONLINE MODE';
+    if (offlineBadge && offlineBadge.parentNode) {
+      offlineBadge.parentNode.appendChild(onlineBadge);
+    }
   }
 
   if(!report){
     // Fallback to embedded
     if(window.__EMBEDDED_REPORT__ && window.__EMBEDDED_REPORT__.results){
-      console.log('Using embedded report fallback');
+      console.log('Using embedded report fallback - OFFLINE MODE');
       report=window.__EMBEDDED_REPORT__;
       status=window.__EMBEDDED_STATUS__||status;
       isOfflineMode=true;
-      document.getElementById('offlineBadge').style.display='inline-block';
+      if(offlineBadge) {
+        offlineBadge.style.display='inline-block';
+        offlineBadge.textContent='OFFLINE MODE - Embedded';
+      }
+      if(onlineBadge) onlineBadge.style.display='none';
     } else {
-      document.getElementById('grid').innerHTML=`<div style=\"padding:30px; text-align:center; color:#8b93a7\"><b>Waiting for scan...</b><br><br>This file was opened as local file (content://).<br>For offline use, open <code>mobile.html</code> or <code>standalone.html</code> which has embedded data.<br><br>Or run server: <code>python server.py</code> and open http://localhost:8000<br><br>Error: Failed to fetch latest_report.json via file:// protocol (browser blocks it)</div>`;
+      document.getElementById('grid').innerHTML=`<div style="padding:30px; text-align:center; color:#8b93a7"><b>Waiting for scan...</b><br><br>This file was opened as local file (content://).<br>For offline use, open <code>mobile.html</code> or <code>standalone.html</code> which has embedded data.<br><br>Or run server: <code>python server.py</code> and open http://localhost:8000<br><br>Error: Failed to fetch latest_report.json</div>`;
       return;
+    }
+  } else {
+    // Online success!
+    isOfflineMode = false;
+    if(offlineBadge) offlineBadge.style.display='none';
+    if(onlineBadge) {
+      onlineBadge.style.display='inline-block';
+      onlineBadge.textContent = isGithubPages ? 'ONLINE MODE - GitHub Pages' : 'ONLINE MODE - Live';
+    }
+    // Update LastUpdate to show online
+    const lastEl = document.getElementById('lastUpdate');
+    if (lastEl && report.generated_at) {
+      // Will be overwritten in renderFromReport but add indicator
     }
   }
 
