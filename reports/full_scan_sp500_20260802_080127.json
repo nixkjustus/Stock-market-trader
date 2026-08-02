@@ -1,0 +1,422 @@
+{
+  "generated_at": "2026-08-02T08:01:27.358504",
+  "universe": "sp500",
+  "total_scanned": 503,
+  "total_found": 9,
+  "market_context": {
+    "market_data": {
+      "SPY": {
+        "price": 747.030029296875,
+        "change_pct": 0.72,
+        "volume": 62339900.0
+      },
+      "QQQ": {
+        "price": 687.989990234375,
+        "change_pct": 0.65,
+        "volume": 50443900.0
+      }
+    },
+    "score_adj": 0,
+    "reasons": [
+      "SPY 0.72% - Market neutral"
+    ],
+    "regime": "NEUTRAL / CHOPPY"
+  },
+  "filters_applied": {
+    "price_min": 0.0,
+    "price_max": 20.0
+  },
+  "results": [
+    {
+      "ticker": "TTD",
+      "price": 18.040000915527344,
+      "action": "SELL",
+      "final_score": 27,
+      "confidence": 73,
+      "rsi": 38.03009176150359,
+      "volume_ratio": 1.2052828790627126,
+      "atr": 0.9143570491245815,
+      "ema_9": 18.290918229877843,
+      "ema_21": 18.520153866715418,
+      "sma_200": NaN,
+      "bb_position": 0.3093954006777694,
+      "vwap": 20.136215555164995,
+      "adx": 15.319745487344095,
+      "volume": 16429000.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 < 21 < 50 - Strong downtrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 38.0 bearish momentum",
+        "MACD above signal - bullish momentum",
+        "Price below VWAP - intraday bearish",
+        "ADX 15.3 - Weak / ranging market"
+      ],
+      "signals": [
+        "BEARISH_TREND_STRONG"
+      ],
+      "risk_plan": {
+        "direction": "SHORT",
+        "shares": 52,
+        "position_size": 938.08,
+        "position_pct": 9.38,
+        "stop_loss": 19.41,
+        "take_profit_1": 15.3,
+        "take_profit_2": 13.93,
+        "stop_pct": 7.6,
+        "risk_amount": 100.0,
+        "risk_reward_1": 2.0,
+        "risk_reward_2": 3.0,
+        "atr": 0.91
+      },
+      "timestamp": "2026-08-02T08:01:25.909132"
+    },
+    {
+      "ticker": "AES",
+      "price": 14.680000305175781,
+      "action": "BUY",
+      "final_score": 71,
+      "confidence": 71,
+      "rsi": 67.39986925408405,
+      "volume_ratio": 1.296900499612359,
+      "atr": 0.04664348766250091,
+      "ema_9": 14.653652852168698,
+      "ema_21": 14.611202765442803,
+      "sma_200": NaN,
+      "bb_position": 0.7312780779078384,
+      "vwap": 14.4393705399074,
+      "adx": 46.56734305892255,
+      "volume": 10354700.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 > 21 > 50 - Strong uptrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 67.4 bullish momentum",
+        "MACD above signal - bullish momentum",
+        "Price above VWAP - intraday bullish",
+        "ADX 46.6 - Strong trend"
+      ],
+      "signals": [
+        "BULLISH_TREND_STRONG"
+      ],
+      "risk_plan": {
+        "direction": "LONG",
+        "shares": 120,
+        "position_size": 1761.6,
+        "position_pct": 17.62,
+        "stop_loss": 14.24,
+        "take_profit_1": 15.56,
+        "take_profit_2": 16.0,
+        "stop_pct": 3.0,
+        "risk_amount": 100.0,
+        "risk_reward_1": 2.0,
+        "risk_reward_2": 3.0,
+        "atr": 0.05
+      },
+      "timestamp": "2026-08-02T08:01:13.844894"
+    },
+    {
+      "ticker": "F",
+      "price": 14.680000305175781,
+      "action": "BUY",
+      "final_score": 71,
+      "confidence": 71,
+      "rsi": 63.60655952992912,
+      "volume_ratio": 1.015927700815116,
+      "atr": 0.5171429089137486,
+      "ema_9": 14.65086804332513,
+      "ema_21": 14.41189345755764,
+      "sma_200": NaN,
+      "bb_position": 0.7358773952502762,
+      "vwap": 14.32995780047623,
+      "adx": 31.757136035605434,
+      "volume": 55987100.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 > 21 > 50 - Strong uptrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 63.6 bullish momentum",
+        "MACD above signal - bullish momentum",
+        "Price above VWAP - intraday bullish",
+        "ADX 31.8 - Strong trend"
+      ],
+      "signals": [
+        "BULLISH_TREND_STRONG"
+      ],
+      "risk_plan": {
+        "direction": "LONG",
+        "shares": 90,
+        "position_size": 1321.2,
+        "position_pct": 13.21,
+        "stop_loss": 13.9,
+        "take_profit_1": 16.23,
+        "take_profit_2": 17.01,
+        "stop_pct": 5.28,
+        "risk_amount": 100.0,
+        "risk_reward_1": 2.0,
+        "risk_reward_2": 3.0,
+        "atr": 0.52
+      },
+      "timestamp": "2026-08-02T08:01:19.218967"
+    },
+    {
+      "ticker": "VTRS",
+      "price": 17.559999465942383,
+      "action": "BUY",
+      "final_score": 65,
+      "confidence": 70,
+      "rsi": 65.19478962462924,
+      "volume_ratio": 1.6715681247184369,
+      "atr": 0.4900003160749163,
+      "ema_9": 17.503198933792763,
+      "ema_21": 17.133383283310327,
+      "sma_200": NaN,
+      "bb_position": 0.7227781415338179,
+      "vwap": 16.449447325717042,
+      "adx": 25.817194955476758,
+      "volume": 15565400.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 > 21 > 50 - Strong uptrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 65.2 bullish momentum",
+        "MACD above signal - bullish momentum",
+        "High volume 1.7x down day - strong selling",
+        "Price above VWAP - intraday bullish"
+      ],
+      "signals": [
+        "BULLISH_TREND_STRONG"
+      ],
+      "risk_plan": {
+        "direction": "NEUTRAL",
+        "note": "No trade - HOLD",
+        "position_size": 0,
+        "shares": 0,
+        "stop_loss": null,
+        "take_profit_1": null,
+        "take_profit_2": null,
+        "risk_reward": null,
+        "risk_amount": 0
+      },
+      "timestamp": "2026-08-02T08:01:26.606248"
+    },
+    {
+      "ticker": "NCLH",
+      "price": 18.530000686645508,
+      "action": "HOLD",
+      "final_score": 38,
+      "confidence": 76,
+      "rsi": 41.8154890304767,
+      "volume_ratio": 1.3561863704262898,
+      "atr": 0.8814287185668945,
+      "ema_9": 19.513563018484064,
+      "ema_21": 19.584941633112102,
+      "sma_200": NaN,
+      "bb_position": 0.15312285704808976,
+      "vwap": 18.48890521462229,
+      "adx": 17.43891361545295,
+      "volume": 19869100.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 < 21 - Weak downtrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 41.8 neutral",
+        "MACD below signal - bearish momentum",
+        "Price above VWAP - intraday bullish",
+        "ADX 17.4 - Weak / ranging market"
+      ],
+      "signals": [
+        "BEARISH_TREND_WEAK"
+      ],
+      "risk_plan": {
+        "direction": "NEUTRAL",
+        "note": "No trade - HOLD",
+        "position_size": 0,
+        "shares": 0,
+        "stop_loss": null,
+        "take_profit_1": null,
+        "take_profit_2": null,
+        "risk_reward": null,
+        "risk_amount": 0
+      },
+      "timestamp": "2026-08-02T08:01:22.896670"
+    },
+    {
+      "ticker": "PSKY",
+      "price": 7.960000038146973,
+      "action": "HOLD",
+      "final_score": 39,
+      "confidence": 78,
+      "rsi": 20.87912337434365,
+      "volume_ratio": 1.4036815550835255,
+      "atr": 0.3371428762163435,
+      "ema_9": 8.210314835982803,
+      "ema_21": 8.723519804450234,
+      "sma_200": NaN,
+      "bb_position": 0.1914466695255568,
+      "vwap": 9.740152410054309,
+      "adx": 47.1333785845898,
+      "volume": 15136200.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 < 21 < 50 - Strong downtrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 20.9 oversold - Potential bounce",
+        "MACD below signal - bearish momentum",
+        "Price below VWAP - intraday bearish",
+        "Stoch oversold K:17.6 D:10.4"
+      ],
+      "signals": [
+        "BEARISH_TREND_STRONG",
+        "OVERSOLD_RSI"
+      ],
+      "risk_plan": {
+        "direction": "NEUTRAL",
+        "note": "No trade - HOLD",
+        "position_size": 0,
+        "shares": 0,
+        "stop_loss": null,
+        "take_profit_1": null,
+        "take_profit_2": null,
+        "risk_reward": null,
+        "risk_amount": 0
+      },
+      "timestamp": "2026-08-02T08:01:23.512151"
+    },
+    {
+      "ticker": "HBAN",
+      "price": 17.040000915527344,
+      "action": "HOLD",
+      "final_score": 40,
+      "confidence": 80,
+      "rsi": 37.24928460719524,
+      "volume_ratio": 0.6045630153066417,
+      "atr": 0.41214288984026226,
+      "ema_9": 17.32273294654074,
+      "ema_21": 17.49840985707608,
+      "sma_200": NaN,
+      "bb_position": 0.1473032462048322,
+      "vwap": 16.898236961419578,
+      "adx": 23.50393393066665,
+      "volume": 15564100.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 < 21 - Weak downtrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 37.2 bearish momentum",
+        "MACD below signal - bearish momentum",
+        "Price above VWAP - intraday bullish",
+        "Stoch oversold K:13.0 D:10.0"
+      ],
+      "signals": [
+        "BEARISH_TREND_WEAK"
+      ],
+      "risk_plan": {
+        "direction": "NEUTRAL",
+        "note": "No trade - HOLD",
+        "position_size": 0,
+        "shares": 0,
+        "stop_loss": null,
+        "take_profit_1": null,
+        "take_profit_2": null,
+        "risk_reward": null,
+        "risk_amount": 0
+      },
+      "timestamp": "2026-08-02T08:01:20.177508"
+    },
+    {
+      "ticker": "KVUE",
+      "price": 19.239999771118164,
+      "action": "HOLD",
+      "final_score": 54,
+      "confidence": 92,
+      "rsi": 50.18315427787331,
+      "volume_ratio": 1.2011113655107504,
+      "atr": 0.4189999444144113,
+      "ema_9": 19.340057334654173,
+      "ema_21": 19.168172315751093,
+      "sma_200": NaN,
+      "bb_position": 0.49648910009880315,
+      "vwap": 18.20969742559337,
+      "adx": 12.16003854194977,
+      "volume": 22741200.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 > 21 > 50 - Strong uptrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 50.2 neutral",
+        "MACD bearish crossover",
+        "Price above VWAP - intraday bullish",
+        "ADX 12.2 - Weak / ranging market"
+      ],
+      "signals": [
+        "BULLISH_TREND_STRONG",
+        "MACD_BEAR_CROSS"
+      ],
+      "risk_plan": {
+        "direction": "NEUTRAL",
+        "note": "No trade - HOLD",
+        "position_size": 0,
+        "shares": 0,
+        "stop_loss": null,
+        "take_profit_1": null,
+        "take_profit_2": null,
+        "risk_reward": null,
+        "risk_amount": 0
+      },
+      "timestamp": "2026-08-02T08:01:20.854679"
+    },
+    {
+      "ticker": "PCG",
+      "price": 17.3799991607666,
+      "action": "HOLD",
+      "final_score": 54,
+      "confidence": 92,
+      "rsi": 50.16608474694412,
+      "volume_ratio": 1.4653908565802478,
+      "atr": 0.46285711015973774,
+      "ema_9": 17.611599827469437,
+      "ema_21": 17.447280776851635,
+      "sma_200": NaN,
+      "bb_position": 0.4320643669192581,
+      "vwap": 16.85117918449172,
+      "adx": 60.76862067314621,
+      "volume": 28531900.0,
+      "sector": null,
+      "market_cap": null,
+      "reasons": [
+        "EMA 9 > 21 > 50 - Strong uptrend",
+        "Price below SMA200 - Long-term bearish",
+        "RSI 50.2 neutral",
+        "MACD bearish crossover",
+        "Price above VWAP - intraday bullish",
+        "ADX 60.8 - Strong trend"
+      ],
+      "signals": [
+        "BULLISH_TREND_STRONG",
+        "MACD_BEAR_CROSS"
+      ],
+      "risk_plan": {
+        "direction": "NEUTRAL",
+        "note": "No trade - HOLD",
+        "position_size": 0,
+        "shares": 0,
+        "stop_loss": null,
+        "take_profit_1": null,
+        "take_profit_2": null,
+        "risk_reward": null,
+        "risk_amount": 0
+      },
+      "timestamp": "2026-08-02T08:01:23.767054"
+    }
+  ],
+  "scan_time_seconds": 13.965823650360107
+}

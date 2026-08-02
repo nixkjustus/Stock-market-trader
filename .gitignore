@@ -1,0 +1,13 @@
+# Secrets
+.netrc
+.git-credentials
+.env
+*.token
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+# Logs that change too often (optional, keep logs folder but ignore large)
+logs/*.log
+# Keep reports but ignore temp
+.DS_Store

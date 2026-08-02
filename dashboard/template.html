@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProTrader AI - Full Market Scanner v2.1</title>
+<style>
+  :root {
+    --bg: #060a14; --card: #10182f; --card2: #162040; --card3:#1c2a52;
+    --green: #00e676; --red: #ff3d57; --yellow: #ffb300; --blue:#4d8eff;
+    --text: #e6eaf3; --muted: #8b93a7; --border: #1e2d52; --border2:#2a3d6e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; font-family: Inter, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height:100vh; }
+  header {
+    background: linear-gradient(90deg, #0a1430, #12204a);
+    border-bottom: 1px solid var(--border2);
+    padding: 12px 18px; display:flex; justify-content:space-between; align-items:center;
+    position: sticky; top:0; z-index:100; flex-wrap:wrap; gap:10px;
+  }
+  .logo { font-size: 18px; font-weight: 900; display:flex; align-items:center; gap:8px; }
+  .logo .badge-live { background: var(--green); color: #000; font-size:9px; padding:2px 6px; border-radius:4px; font-weight:900; }
+  .logo span { color: var(--blue); }
+  .universe-selector { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .universe-selector select, .universe-selector button {
+    background: var(--card2); border:1px solid var(--border2); color:var(--text);
+    padding:8px 12px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .universe-selector button { background: var(--blue); border-color:var(--blue); color:white; }
+  .status-bar { display:flex; gap:12px; align-items:center; font-size:11px; color:var(--muted); flex-wrap:wrap; }
+  .live-dot { width:8px; height:8px; background:var(--green); border-radius:50%; display:inline-block; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .container { max-width: 1600px; margin:0 auto; padding:16px; }
+
+  .filter-toolbar {
+    background: var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:12px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+  }
+  .filter-left { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .search-box {
+    background: var(--card2); border:1px solid var(--border2); border-radius:10px;
+    padding:7px 10px; display:flex; align-items:center; gap:6px; min-width:200px;
+  }
+  .search-box input { background:transparent; border:0; color:var(--text); outline:none; width:100%; font-size:13px; }
+  .btn {
+    background: var(--card2); border:1px solid var(--border2); color:var(--text);
+    padding:7px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; transition:.2s;
+  }
+  .btn:hover { background: var(--card3); border-color:var(--blue); }
+  .btn-filter { background: linear-gradient(135deg, #6c5ce7, #4d8eff); border:0; color:white; }
+  .filter-panel {
+    background: var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:0; margin-bottom:12px; overflow:hidden; max-height:0; transition:max-height 0.35s ease;
+  }
+  .filter-panel.open { max-height:1000px; padding:16px; overflow:auto; }
+  .filter-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:12px; }
+  .filter-group { background: var(--card2); border:1px solid var(--border); border-radius:12px; padding:10px; }
+  .filter-group h4 { font-size:10px; text-transform:uppercase; letter-spacing:0.8px; color:var(--muted); margin-bottom:8px; font-weight:800; }
+  .filter-group label { font-size:11px; color:var(--muted); display:block; margin-bottom:3px; }
+  .filter-group input, .filter-group select {
+    width:100%; background: var(--bg); border:1px solid var(--border); border-radius:8px;
+    padding:6px 8px; color:var(--text); font-size:12px; margin-bottom:6px;
+  }
+  .range-row { display:flex; gap:6px; }
+  .checkbox-group { display:flex; flex-wrap:wrap; gap:5px; }
+  .checkbox-pill {
+    background: var(--bg); border:1px solid var(--border); padding:4px 8px; border-radius:20px;
+    font-size:10px; font-weight:700; cursor:pointer; user-select:none;
+  }
+  .checkbox-pill.active.BUY { background: rgba(0,230,118,0.2); color:var(--green); border-color:var(--green); }
+  .checkbox-pill.active.SELL { background: rgba(255,61,87,0.2); color:var(--red); border-color:var(--red); }
+  .checkbox-pill.active.HOLD { background: rgba(255,179,0,0.2); color:var(--yellow); border-color:var(--yellow); }
+  .checkbox-pill.active { background: var(--blue); color:white; }
+  .presets { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .preset-btn { background: var(--card3); border:1px dashed var(--border2); padding:5px 10px; border-radius:20px; font-size:10px; font-weight:700; color:var(--muted); cursor:pointer; }
+  .preset-btn:hover { color:var(--text); border-color:var(--blue); }
+
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px,1fr)); gap:8px; margin-bottom:12px; }
+  .stat-card { background: var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  .stat-card .label { font-size:9px; text-transform:uppercase; color:var(--muted); font-weight:800; }
+  .stat-card .value { font-size:18px; font-weight:900; margin-top:3px; }
+  .stat-card .sub { font-size:10px; color:var(--muted); margin-top:2px; }
+
+  .market-banner {
+    background: var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:10px 14px; margin-bottom:12px; display:flex; gap:16px; flex-wrap:wrap; font-size:11px;
+  }
+  .market-item .label { font-size:9px; color:var(--muted); text-transform:uppercase; font-weight:800; }
+  .market-item .value { font-weight:800; margin-top:2px; }
+  .up { color: var(--green); } .down { color: var(--red); }
+
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap:10px; }
+  .card {
+    background: var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:14px; transition:all 0.2s; position:relative; overflow:hidden;
+  }
+  .card:hover { border-color:#2f426e; transform: translateY(-1px); }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+  .card.BUY::before, .card.STRONG_BUY::before { background: var(--green); }
+  .card.SELL::before, .card.STRONG_SELL::before { background: var(--red); }
+  .card.HOLD::before { background: var(--yellow); }
+  .card-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+  .ticker { font-size:16px; font-weight:900; display:flex; align-items:center; gap:5px; }
+  .ticker .sector { font-size:8px; background: var(--card3); padding:2px 5px; border-radius:4px; color:var(--muted); font-weight:700; }
+  .price { font-size:11px; color:var(--muted); margin-top:2px; }
+  .badge { padding:3px 8px; border-radius:20px; font-size:9px; font-weight:900; }
+  .badge.STRONG_BUY, .badge.BUY { background: rgba(0,230,118,0.15); color:var(--green); border:1px solid rgba(0,230,118,0.3); }
+  .badge.STRONG_SELL, .badge.SELL { background: rgba(255,61,87,0.15); color:var(--red); border:1px solid rgba(255,61,87,0.3); }
+  .badge.HOLD { background: rgba(255,179,0,0.15); color:var(--yellow); border:1px solid rgba(255,179,0,0.3); }
+  .score-section { display:flex; gap:10px; margin-bottom:8px; align-items:center; }
+  .score-circle { width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:14px; }
+  .score-details { flex:1; font-size:10px; color:var(--muted); line-height:1.4; }
+  .score-details b { color:var(--text); }
+  .indicators { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:8px; font-size:10px; }
+  .ind { background: var(--card2); padding:5px 7px; border-radius:6px; display:flex; justify-content:space-between; }
+  .ind span:last-child { font-weight:800; }
+  .risk-box { background: linear-gradient(135deg, #10182f, #162040); border:1px dashed #2a3a62; border-radius:8px; padding:7px 8px; font-size:10px; line-height:1.3; }
+  .reasons { margin-top:6px; }
+  .reasons .title { font-size:9px; color:var(--muted); text-transform:uppercase; font-weight:800; margin-bottom:3px; }
+  .reasons ul { list-style:none; }
+  .reasons li { font-size:10px; padding:2px 0; padding-left:10px; position:relative; color:#c2c9db; }
+  .reasons li::before { content:'•'; position:absolute; left:0; color:var(--blue); }
+  .pagination { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .page-btn { background: var(--card); border:1px solid var(--border); padding:6px 12px; border-radius:8px; color:var(--text); font-weight:700; cursor:pointer; font-size:11px; }
+  .page-btn:disabled { opacity:0.4; cursor:not-allowed; }
+  .page-info { font-size:11px; color:var(--muted); }
+  .footer { margin-top:20px; text-align:center; font-size:10px; color:var(--muted); padding:16px; border-top:1px solid var(--border); }
+
+  /* Modal */
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.7); display:none; align-items:center; justify-content:center; z-index:1000; padding:16px; }
+  .modal-overlay.open { display:flex; }
+  .modal { background: var(--card); border:1px solid var(--border2); border-radius:16px; padding:20px; max-width:500px; width:100%; max-height:80vh; overflow:auto; }
+  .modal h3 { font-size:16px; margin-bottom:12px; }
+  .modal p, .modal li { font-size:12px; color:var(--muted); line-height:1.5; }
+  .modal code { background: var(--bg); padding:2px 6px; border-radius:4px; color: var(--blue); font-size:11px; display:block; margin:6px 0; padding:8px; word-break:break-all; }
+  .modal .close-btn { margin-top:12px; background: var(--blue); color:white; border:0; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer; }
+
+  @media (max-width:700px){ .grid{grid-template-columns:1fr} header{flex-direction:column; align-items:flex-start} .filter-toolbar{flex-direction:column; align-items:stretch} }
+</style>
+</head>
+<body>
+
+<div id="scanModal" class="modal-overlay" onclick="if(event.target==this)closeModal()">
+  <div class="modal">
+    <h3>⚡ Full Market Scan</h3>
+    <p>This dashboard now works <b>offline on your phone</b>! Data is embedded so it loads even as <code>content://</code> file.</p>
+    <div id="modalContent"></div>
+    <button class="close-btn" onclick="closeModal()">OK - Got it</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo">PRO<span>TRADER</span> AI <span class="badge-live">FULL MARKET</span> <span style="font-size:12px; font-weight:600; color:var(--muted)">v2.1 Fixed Mobile</span></div>
+  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <div class="universe-selector">
+      <select id="universeSelect">
+        <option value="sp500">S&P 500 (503)</option>
+        <option value="nasdaq100">NASDAQ 100 (74)</option>
+        <option value="dow30">DOW 30 (30)</option>
+        <option value="mega">MEGA Cap</option>
+        <option value="all_common">ALL STOCKS (6,924)</option>
+        <option value="all_us">ALL US (12,480)</option>
+      </select>
+      <button id="scanBtn" onclick="triggerScan()">⚡ Scan Now</button>
+    </div>
+    <div class="status-bar">
+      <span><span class="live-dot"></span> LIVE</span>
+      <span id="lastUpdate">Loading...</span>
+      <span>Next: <span id="countdown" style="color:var(--blue); font-weight:800; font-family:monospace">--:--</span></span>
+      <span id="offlineBadge" style="display:none; background:var(--yellow); color:#000; padding:2px 6px; border-radius:4px; font-weight:800;">OFFLINE MODE</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="market-banner" id="marketBanner">Loading market context...</div>
+
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card"><div class="label">Total Scanned</div><div class="value" id="statTotal">-</div><div class="sub" id="statUniverse">-</div></div>
+    <div class="stat-card"><div class="label">Strong Buys</div><div class="value up" id="statStrongBuy">-</div><div class="sub">Score ≥80</div></div>
+    <div class="stat-card"><div class="label">Buys</div><div class="value up" id="statBuy">-</div><div class="sub">Score 65-79</div></div>
+    <div class="stat-card"><div class="label">Sells</div><div class="value down" id="statSell">-</div><div class="sub">Score ≤35</div></div>
+    <div class="stat-card"><div class="label">Avg Score</div><div class="value" id="statAvg">-</div><div class="sub" id="statRegime">Regime -</div></div>
+  </div>
+
+  <div class="filter-toolbar">
+    <div class="filter-left">
+      <button class="btn btn-filter" onclick="toggleFilterPanel()">🔍 Filters & Price Range</button>
+      <div class="search-box"><span>🔎</span><input id="searchInput" placeholder="Search ticker..." oninput="applyFilters()"/></div>
+      <select class="btn" id="sortSelect" onchange="applyFilters()">
+        <option value="score_desc">Score High → Low</option>
+        <option value="score_asc">Score Low → High</option>
+        <option value="price_desc">Price High → Low</option>
+        <option value="price_asc">Price Low → High</option>
+        <option value="rsi_asc">RSI Low → High</option>
+        <option value="rsi_desc">RSI High → Low</option>
+        <option value="volume_desc">Volume High → Low</option>
+      </select>
+    </div>
+    <div class="filter-right" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+      <button class="btn" onclick="exportCSV()">📥 Export CSV</button>
+      <button class="btn" onclick="resetFilters()">Reset</button>
+      <span id="resultCount" style="font-size:11px; color:var(--muted); font-weight:700;">0 results</span>
+    </div>
+  </div>
+
+  <div class="filter-panel" id="filterPanel">
+    <div class="filter-grid">
+      <div class="filter-group" style="border-color: var(--blue); background: linear-gradient(135deg, #121d3d, #162040);">
+        <h4>💰 Price Range Filter</h4>
+        <label>Min Price $</label>
+        <input type="number" id="priceMin" placeholder="0" min="0" step="0.01" value="0" oninput="applyFilters()">
+        <label>Max Price $</label>
+        <input type="number" id="priceMax" placeholder="10000" min="0" step="0.01" value="10000" oninput="applyFilters()">
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <input type="range" id="priceRangeMin" min="0" max="1000" value="0" style="flex:1" oninput="syncPriceRange()">
+          <input type="range" id="priceRangeMax" min="0" max="1000" value="1000" style="flex:1" oninput="syncPriceRange()">
+        </div>
+        <div style="font-size:10px; color:var(--muted); margin-top:4px;">Quick: <span class="preset-btn" onclick="setPrice(0,20)">Under $20</span> <span class="preset-btn" onclick="setPrice(0,100)">Under $100</span> <span class="preset-btn" onclick="setPrice(100,500)">$100-$500</span></div>
+      </div>
+
+      <div class="filter-group">
+        <h4>🎯 Action Filter</h4>
+        <div class="checkbox-group" id="actionGroup">
+          <div class="checkbox-pill active BUY" data-value="STRONG_BUY" onclick="togglePill(this)">STRONG_BUY</div>
+          <div class="checkbox-pill active BUY" data-value="BUY" onclick="togglePill(this)">BUY</div>
+          <div class="checkbox-pill active HOLD" data-value="HOLD" onclick="togglePill(this)">HOLD</div>
+          <div class="checkbox-pill active SELL" data-value="SELL" onclick="togglePill(this)">SELL</div>
+          <div class="checkbox-pill active SELL" data-value="STRONG_SELL" onclick="togglePill(this)">STRONG_SELL</div>
+        </div>
+        <h4 style="margin-top:10px">📊 Score Range</h4>
+        <div class="range-row">
+          <input type="number" id="scoreMin" placeholder="Min" min="0" max="100" value="0" oninput="applyFilters()">
+          <input type="number" id="scoreMax" placeholder="Max" min="0" max="100" value="100" oninput="applyFilters()">
+        </div>
+        <input type="range" id="scoreSliderMin" min="0" max="100" value="0" style="width:100%; margin-top:4px" oninput="syncScore()">
+        <input type="range" id="scoreSliderMax" min="0" max="100" value="100" style="width:100%" oninput="syncScore()">
+      </div>
+
+      <div class="filter-group">
+        <h4>📈 Technical Filters</h4>
+        <label>RSI Range 0-100</label>
+        <div class="range-row">
+          <input type="number" id="rsiMin" placeholder="0" min="0" max="100" value="0" oninput="applyFilters()">
+          <input type="number" id="rsiMax" placeholder="100" min="0" max="100" value="100" oninput="applyFilters()">
+        </div>
+        <label>Vol Ratio Min</label>
+        <input type="number" id="volRatioMin" placeholder="0" min="0" step="0.1" value="0" oninput="applyFilters()">
+        <label>ADX Min</label>
+        <input type="number" id="adxMin" placeholder="0" min="0" max="100" value="0" oninput="applyFilters()">
+        <label>BB Position 0-1</label>
+        <div class="range-row">
+          <input type="number" id="bbMin" placeholder="0" min="0" max="1" step="0.1" value="0" oninput="applyFilters()">
+          <input type="number" id="bbMax" placeholder="1" min="0" max="1" step="0.1" value="1" oninput="applyFilters()">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>🏢 Sector & Volume</h4>
+        <label>Sector Filter</label>
+        <select id="sectorFilter" onchange="applyFilters()"><option value="">All Sectors</option></select>
+        <label>Min Daily Volume</label>
+        <input type="number" id="volMin" placeholder="0" min="0" value="0" oninput="applyFilters()">
+        <label>Confidence Min %</label>
+        <input type="number" id="confMin" placeholder="0" min="0" max="100" value="0" oninput="applyFilters()">
+        <label style="margin-top:6px; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="hasPosition" onchange="applyFilters()" style="width:auto"> Only tradable</label>
+      </div>
+    </div>
+    <div class="presets">
+      <strong style="font-size:10px; color:var(--muted)">PRESETS:</strong>
+      <div class="preset-btn" onclick="applyPreset('highConviction')">🔥 High Conviction ≥80</div>
+      <div class="preset-btn" onclick="applyPreset('oversold')">💧 Oversold RSI &lt;30</div>
+      <div class="preset-btn" onclick="applyPreset('overbought')">⚠️ Overbought &gt;70</div>
+      <div class="preset-btn" onclick="applyPreset('cheap')">💰 Cheap Under $20</div>
+      <div class="preset-btn" onclick="applyPreset('momentum')">🚀 Momentum Vol>1.5x</div>
+      <div class="preset-btn" onclick="applyPreset('daytrade')">⚡ Day Trade $0-$100</div>
+      <div class="preset-btn" onclick="applyPreset('pennystocks')">🎲 Penny $0.1-$5</div>
+      <div class="preset-btn" onclick="applyPreset('clear')">Clear</div>
+    </div>
+  </div>
+
+  <div id="grid" class="grid">Loading dashboard... If you see this long, data is loading from embedded cache.</div>
+
+  <div class="pagination" id="pagination"></div>
+
+  <div class="footer">
+    <p>💎 Full Market Scanner v2.1 • Mobile Fixed • 6,924+ stocks • 15+ Indicators • Updates 30min • Open via file:// works now!</p>
+    <p style="margin-top:4px">Account $10k • 1% risk • Max 25% • Universe: <span id="footerUniverse">sp500</span> • Embedded data fallback enabled</p>
+    <p style="margin-top:6px; font-size:9px;">Tip: For live Scan Now button, run: <code>python server.py</code> then open http://localhost:8000</p>
+  </div>
+</div>
+
+<script>
+let allData = [];
+let filteredData = [];
+let currentPage = 1;
+let perPage = 24;
+let nextUpdateTs = null;
+let selectedActions = new Set(['STRONG_BUY','BUY','HOLD','SELL','STRONG_SELL']);
+let isOfflineMode = false;
+
+function toggleFilterPanel(){ document.getElementById('filterPanel').classList.toggle('open'); }
+function togglePill(el){
+  el.classList.toggle('active');
+  const v=el.dataset.value;
+  if(el.classList.contains('active')) selectedActions.add(v); else selectedActions.delete(v);
+  applyFilters();
+}
+function setPrice(min,max){ document.getElementById('priceMin').value=min; document.getElementById('priceMax').value=max; applyFilters(); }
+function syncPriceRange(){
+  document.getElementById('priceMin').value=document.getElementById('priceRangeMin').value;
+  document.getElementById('priceMax').value=document.getElementById('priceRangeMax').value;
+  applyFilters();
+}
+function syncScore(){
+  document.getElementById('scoreMin').value=document.getElementById('scoreSliderMin').value;
+  document.getElementById('scoreMax').value=document.getElementById('scoreSliderMax').value;
+  applyFilters();
+}
+function applyPreset(type){
+  resetFilters(false);
+  if(type==='highConviction'){ document.getElementById('scoreMin').value=80; document.getElementById('scoreMax').value=100; selectedActions=new Set(['STRONG_BUY','BUY']); updatePillUI(); }
+  else if(type==='oversold'){ document.getElementById('rsiMin').value=0; document.getElementById('rsiMax').value=30; document.getElementById('bbMin').value=0; document.getElementById('bbMax').value=0.2; }
+  else if(type==='overbought'){ document.getElementById('rsiMin').value=70; document.getElementById('rsiMax').value=100; selectedActions=new Set(['SELL','STRONG_SELL']); updatePillUI(); }
+  else if(type==='cheap'){ document.getElementById('priceMin').value=0; document.getElementById('priceMax').value=20; document.getElementById('scoreMin').value=65; }
+  else if(type==='momentum'){ document.getElementById('volRatioMin').value=1.5; document.getElementById('adxMin').value=25; document.getElementById('scoreMin').value=65; }
+  else if(type==='daytrade'){ document.getElementById('priceMin').value=0; document.getElementById('priceMax').value=100; document.getElementById('volRatioMin').value=2; }
+  else if(type==='pennystocks'){ document.getElementById('priceMin').value=0.1; document.getElementById('priceMax').value=5; }
+  document.getElementById('filterPanel').classList.add('open');
+  applyFilters();
+}
+function updatePillUI(){
+  document.querySelectorAll('#actionGroup .checkbox-pill').forEach(p=>{
+    if(selectedActions.has(p.dataset.value)) p.classList.add('active'); else p.classList.remove('active');
+  });
+}
+function resetFilters(apply=true){
+  document.getElementById('priceMin').value=0; document.getElementById('priceMax').value=10000;
+  document.getElementById('scoreMin').value=0; document.getElementById('scoreMax').value=100;
+  document.getElementById('scoreSliderMin').value=0; document.getElementById('scoreSliderMax').value=100;
+  document.getElementById('rsiMin').value=0; document.getElementById('rsiMax').value=100;
+  document.getElementById('volRatioMin').value=0; document.getElementById('adxMin').value=0;
+  document.getElementById('bbMin').value=0; document.getElementById('bbMax').value=1;
+  document.getElementById('volMin').value=0; document.getElementById('confMin').value=0;
+  const sf=document.getElementById('sectorFilter'); if(sf) sf.value='';
+  document.getElementById('searchInput').value='';
+  const hp=document.getElementById('hasPosition'); if(hp) hp.checked=false;
+  selectedActions=new Set(['STRONG_BUY','BUY','HOLD','SELL','STRONG_SELL']);
+  updatePillUI();
+  if(apply) applyFilters();
+}
+
+function applyFilters(){
+  const priceMin=parseFloat(document.getElementById('priceMin').value)||0;
+  const priceMax=parseFloat(document.getElementById('priceMax').value)||100000;
+  const scoreMin=parseFloat(document.getElementById('scoreMin').value)||0;
+  const scoreMax=parseFloat(document.getElementById('scoreMax').value)||100;
+  const rsiMin=parseFloat(document.getElementById('rsiMin').value)||0;
+  const rsiMax=parseFloat(document.getElementById('rsiMax').value)||100;
+  const volRatioMin=parseFloat(document.getElementById('volRatioMin').value)||0;
+  const adxMin=parseFloat(document.getElementById('adxMin').value)||0;
+  const bbMin=parseFloat(document.getElementById('bbMin').value)||0;
+  const bbMax=parseFloat(document.getElementById('bbMax').value)||1;
+  const volMin=parseFloat(document.getElementById('volMin').value)||0;
+  const confMin=parseFloat(document.getElementById('confMin').value)||0;
+  const sector=document.getElementById('sectorFilter')?.value||'';
+  const search=document.getElementById('searchInput').value.toLowerCase();
+  const hasPosition=document.getElementById('hasPosition')?.checked||false;
+  const sortBy=document.getElementById('sortSelect').value;
+
+  filteredData=allData.filter(r=>{
+    if(r.price < priceMin || r.price > priceMax) return false;
+    if(r.final_score < scoreMin || r.final_score > scoreMax) return false;
+    if(!selectedActions.has(r.action)) return false;
+    if(r.rsi!=null && (r.rsi < rsiMin || r.rsi > rsiMax)) return false;
+    if(r.volume_ratio!=null && r.volume_ratio < volRatioMin) return false;
+    if(r.adx!=null && r.adx < adxMin) return false;
+    if(r.bb_position!=null && (r.bb_position < bbMin || r.bb_position > bbMax)) return false;
+    if(r.volume!=null && r.volume < volMin) return false;
+    if(r.confidence < confMin) return false;
+    if(sector && r.sector !== sector) return false;
+    if(hasPosition && (!r.risk_plan || r.risk_plan.shares<=0)) return false;
+    if(search && !r.ticker.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  filteredData.sort((a,b)=>{
+    switch(sortBy){
+      case 'score_desc': return b.final_score - a.final_score;
+      case 'score_asc': return a.final_score - b.final_score;
+      case 'price_desc': return b.price - a.price;
+      case 'price_asc': return a.price - b.price;
+      case 'rsi_asc': return (a.rsi||50)-(b.rsi||50);
+      case 'rsi_desc': return (b.rsi||50)-(a.rsi||50);
+      case 'volume_desc': return (b.volume||0)-(a.volume||0);
+      default: return b.final_score - a.final_score;
+    }
+  });
+
+  document.getElementById('resultCount').textContent=`${filteredData.length} / ${allData.length} results`;
+  currentPage=1;
+  renderPage();
+}
+
+function renderPage(){
+  const grid=document.getElementById('grid');
+  const start=(currentPage-1)*perPage;
+  const pageData=filteredData.slice(start, start+perPage);
+  if(!pageData.length){
+    grid.innerHTML=`<div style="grid-column:1/-1; padding:40px; text-align:center; color:#8b93a7">No results match filters.<br><br><button class="btn" onclick="resetFilters()">Reset Filters</button></div>`;
+  } else {
+    grid.innerHTML=pageData.map(r=>{
+      const scoreColor=r.final_score>=70?'#00e676':r.final_score<=30?'#ff3d57':'#ffb300';
+      const rp=r.risk_plan;
+      return `<div class="card ${r.action}">
+        <div class="card-header">
+          <div><div class="ticker">${r.ticker} ${r.sector?`<span class="sector">${r.sector}</span>`:''}</div><div class="price">$${r.price.toFixed(2)} • Vol ${r.volume_ratio?.toFixed(1)||'-'}x • ${r.volume?(r.volume/1e6).toFixed(1)+'M':''}</div></div>
+          <div class="badge ${r.action}">${r.action}</div>
+        </div>
+        <div class="score-section">
+          <div class="score-circle" style="background: conic-gradient(${scoreColor} ${r.final_score}%, #1e2a4a 0);"><div style="background:#10182f; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:${scoreColor}">${r.final_score}</div></div>
+          <div class="score-details"><b>Conf ${r.confidence}%</b> • RSI ${r.rsi?.toFixed(1)||'-'} • ADX ${r.adx?.toFixed(1)||'-'}<br>EMA ${r.ema_9?.toFixed(0)||'-'}/${r.ema_21?.toFixed(0)||'-'} • BB ${(r.bb_position*100)?.toFixed(0)||'-'}%<br>${rp?.shares?`${rp.direction} ${rp.shares} shares | SL $${rp.stop_loss}`:''}</div>
+        </div>
+        <div class="indicators">
+          <div class="ind"><span>RSI</span><span>${r.rsi?.toFixed(1)||'-'}</span></div>
+          <div class="ind"><span>BB %</span><span>${r.bb_position!=null?(r.bb_position*100).toFixed(0)+'%':'-'}</span></div>
+          <div class="ind"><span>VWAP</span><span style="color:${r.price>r.vwap?'#00e676':'#ff3d57'}">$${r.vwap?.toFixed(2)||'-'}</span></div>
+          <div class="ind"><span>ATR</span><span>${r.atr?.toFixed(2)||'-'}</span></div>
+        </div>
+        ${rp?.shares>0?`<div class="risk-box">Entry $${r.price.toFixed(2)} | SL $${rp.stop_loss} (-${rp.stop_pct}%) | TP1 $${rp.take_profit_1} 2R | TP2 $${rp.take_profit_2} 3R<br>Size ${rp.shares} ($${rp.position_size}) ${rp.position_pct}%</div>`:`<div class="risk-box">⏸️ HOLD - Score ${r.final_score} | Wait for ≥70</div>`}
+        <div class="reasons"><div class="title">Key Reasons</div><ul>${(r.reasons||[]).slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      </div>`;
+    }).join('');
+  }
+  const totalPages=Math.ceil(filteredData.length/perPage);
+  document.getElementById('pagination').innerHTML=`
+    <button class="page-btn" ${currentPage<=1?'disabled':''} onclick="changePage(${currentPage-1})">← Prev</button>
+    <span class="page-info">Page ${currentPage} / ${totalPages||1} • ${filteredData.length} stocks</span>
+    <button class="page-btn" ${currentPage>=totalPages?'disabled':''} onclick="changePage(${currentPage+1})">Next →</button>
+    <select class="btn" onchange="perPage=parseInt(this.value); renderPage();" style="margin-left:8px"><option value="24" ${perPage==24?'selected':''}>24</option><option value="48" ${perPage==48?'selected':''}>48</option><option value="96" ${perPage==96?'selected':''}>96</option><option value="200" ${perPage==200?'selected':''}>200</option></select>
+  `;
+}
+function changePage(p){ currentPage=p; renderPage(); window.scrollTo({top:0, behavior:'smooth'}); }
+function exportCSV(){
+  if(!filteredData.length){ alert('No data'); return; }
+  const headers=['Ticker','Price','Action','Score','Confidence','RSI','Vol_Ratio','ADX','BB_Pos','Volume','Shares','Stop','TP1'];
+  const rows=filteredData.map(r=>[r.ticker,r.price,r.action,r.final_score,r.confidence,r.rsi||'',r.volume_ratio||'',r.adx||'',r.bb_position||'',r.volume||'',r.risk_plan?.shares||0,r.risk_plan?.stop_loss||'',r.risk_plan?.take_profit_1||'']);
+  let csv=headers.join(',')+'\n'+rows.map(row=>row.join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'}); const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=`filtered_stocks_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+}
+
+function renderFromReport(report, status){
+  try{
+    allData=report.results||[];
+    const sectors=[...new Set(allData.map(r=>r.sector).filter(Boolean))].sort();
+    const sel=document.getElementById('sectorFilter');
+    if(sel){ sel.innerHTML='<option value=\"\">All Sectors</option>'+sectors.map(s=>`<option value=\"${s}\">${s}</option>`).join(''); }
+
+    const genAt=report.generated_at?new Date(report.generated_at).toLocaleTimeString():'now';
+    document.getElementById('lastUpdate').textContent='Last: '+genAt+(isOfflineMode?' (offline embedded)':'');
+    document.getElementById('footerUniverse').textContent=report.universe||'sp500';
+    document.getElementById('statTotal').textContent=report.total_found||allData.length;
+    document.getElementById('statUniverse').textContent=`${report.universe||''} • ${report.total_scanned||''} scanned`;
+
+    const sb=allData.filter(r=>r.action==='STRONG_BUY').length;
+    const b=allData.filter(r=>r.action==='BUY').length;
+    const s=allData.filter(r=>r.action.includes('SELL')).length;
+    const avg=allData.length?(allData.reduce((acc,r)=>acc+r.final_score,0)/allData.length).toFixed(1):'-';
+    document.getElementById('statStrongBuy').textContent=sb;
+    document.getElementById('statBuy').textContent=b;
+    document.getElementById('statSell').textContent=s;
+    document.getElementById('statAvg').textContent=avg;
+
+    const mc=report.market_context;
+    if(mc){
+      const md=mc.market_data||{};
+      let html=`<div class="market-item"><span class="label">Regime</span><div class="value">${mc.regime||'UNKNOWN'}</div></div>`;
+      for(const [k,v] of Object.entries(md)){
+        html+=`<div class="market-item"><span class="label">${k}</span><div class="value ${v.change_pct>=0?'up':'down'}">$${v.price.toFixed(2)} (${v.change_pct>0?'+':''}${v.change_pct}%)</div></div>`;
+      }
+      const banner=document.getElementById('marketBanner');
+      if(banner) banner.innerHTML=html;
+      const sr=document.getElementById('statRegime'); if(sr) sr.textContent=mc.regime||'-';
+    }
+
+    if(status && status.next_update) nextUpdateTs=status.next_update*1000;
+    const uniSel=document.getElementById('universeSelect');
+    if(uniSel && report.universe) uniSel.value=report.universe;
+
+    applyFilters();
+  }catch(e){ console.error('Render error', e); document.getElementById('grid').innerHTML=`<div style=\"padding:20px; text-align:center; color:#8b93a7\">Render error: ${e}</div>`; }
+}
+
+async function tryFetchJson(url){
+  try{
+    const res=await fetch(url, {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return await res.json();
+  }catch(e){ throw e; }
+}
+
+async function loadData(){
+  const urlsToTry=[
+    './latest_report.json',
+    '../latest_report.json',
+    '/latest_report.json',
+    'latest_report.json',
+    window.location.origin + '/latest_report.json'
+  ];
+  const statusUrls=[
+    './dashboard_status.json',
+    '../dashboard_status.json',
+    '/dashboard_status.json',
+    'dashboard_status.json'
+  ];
+
+  // Try embedded first if fetch fails quickly
+  let report=null, status=null;
+  let fetched=false;
+
+  for(let url of urlsToTry){
+    try{
+      report=await tryFetchJson(url);
+      console.log('Fetched report from', url);
+      fetched=true;
+      break;
+    }catch(e){ /* try next */ }
+  }
+
+  for(let url of statusUrls){
+    try{ status=await tryFetchJson(url); break; }catch(e){}
+  }
+
+  if(!report){
+    // Fallback to embedded
+    if(window.__EMBEDDED_REPORT__ && window.__EMBEDDED_REPORT__.results){
+      console.log('Using embedded report fallback');
+      report=window.__EMBEDDED_REPORT__;
+      status=window.__EMBEDDED_STATUS__||status;
+      isOfflineMode=true;
+      document.getElementById('offlineBadge').style.display='inline-block';
+    } else {
+      document.getElementById('grid').innerHTML=`<div style=\"padding:30px; text-align:center; color:#8b93a7\"><b>Waiting for scan...</b><br><br>This file was opened as local file (content://).<br>For offline use, open <code>mobile.html</code> or <code>standalone.html</code> which has embedded data.<br><br>Or run server: <code>python server.py</code> and open http://localhost:8000<br><br>Error: Failed to fetch latest_report.json via file:// protocol (browser blocks it)</div>`;
+      return;
+    }
+  }
+
+  renderFromReport(report, status);
+}
+
+function openModal(html){
+  document.getElementById('modalContent').innerHTML=html;
+  document.getElementById('scanModal').classList.add('open');
+}
+function closeModal(){ document.getElementById('scanModal').classList.remove('open'); }
+
+async function triggerScan(){
+  const uni=document.getElementById('universeSelect').value;
+  const btn=document.getElementById('scanBtn');
+  btn.textContent='⏳ Scanning...';
+  btn.disabled=true;
+
+  // Try API endpoint if server is running
+  const apiUrls=[`/api/scan?universe=${uni}`, `/api/scan?universe=${uni}&workers=20`, `http://localhost:8000/api/scan?universe=${uni}`];
+
+  for(let api of apiUrls){
+    try{
+      const res=await fetch(api, {cache:'no-store'});
+      if(res.ok){
+        const data=await res.json();
+        openModal(`<p>✅ Scan triggered via server API!</p><p>Universe: <b>${uni}</b></p><p>Status: ${data.status||'started'}</p><p>Dashboard will auto-refresh every 30s. Wait 20sec-5min depending on universe size.</p><code>Scanning ${data.total||''} tickers...</code>`);
+        btn.textContent='⚡ Scan Now';
+        btn.disabled=false;
+        // poll for updates
+        setTimeout(loadData, 5000);
+        return;
+      }
+    }catch(e){ /* try next */ }
+  }
+
+  // Fallback: show instructions modal (but dashboard still works offline)
+  btn.textContent='⚡ Scan Now';
+  btn.disabled=false;
+
+  const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent) || window.location.protocol==='file:' || window.location.protocol==='content:';
+  
+  if(isMobile){
+    openModal(`
+      <p><b>Mobile offline mode detected.</b> The Scan Now button needs a server to run Python.</p>
+      <p><b>Your dashboard is working offline</b> with ${allData.length} stocks embedded - you can filter by price range etc. right now!</p>
+      <p><b>To scan ALL 6,924 stocks live:</b></p>
+      <p>1. On your computer/server run:</p>
+      <code>python server.py</code>
+      <p>2. Then open <code>http://YOUR_IP:8000</code> on your phone</p>
+      <p>OR for local scan on computer:</p>
+      <code>python full_market_scanner.py --universe ${uni} --workers 30</code>
+      <code>python build_dashboard.py</code>
+      <p>Then re-open this file.</p>
+      <p>Current data: Universe ${uni} embedded with ${allData.length} stocks - fully functional offline!</p>
+    `);
+  } else {
+    openModal(`
+      <p>Scan for <b>${uni}</b> must run in terminal (browsers can't run Python directly).</p>
+      <p><b>Fastest way (server + live button):</b></p>
+      <code>python server.py</code>
+      <p>Then dashboard at <code>http://localhost:8000</code> Scan Now will actually work!</p>
+      <p><b>Or direct scan:</b></p>
+      <code>python full_market_scanner.py --universe ${uni} --workers 30</code>
+      <code>python build_dashboard.py</code>
+      <p>For ALL stocks (6,924):</p>
+      <code>python full_market_scanner.py --universe all_common --workers 30</code>
+      <p>This takes ~3-5 minutes. After scan, run <code>python build_dashboard.py</code> to embed new data into mobile.html for offline use.</p>
+      <p>Current report: ${allData.length} stocks loaded and filterable now!</p>
+    `);
+  }
+}
+
+function updateCountdown(){
+  if(!nextUpdateTs) return;
+  const diff=Math.max(0,nextUpdateTs-Date.now());
+  const m=Math.floor(diff/60000); const s=Math.floor((diff%60000)/1000);
+  const el=document.getElementById('countdown'); if(el) el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if(diff<2000) loadData();
+}
+
+loadData();
+setInterval(loadData, 30000);
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>

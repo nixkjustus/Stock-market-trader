@@ -1,0 +1,42 @@
+{
+  "watchlist": ["AAPL", "MSFT", "NVDA", "SPY", "QQQ", "TSLA", "META", "GOOGL", "AMZN", "AMD"],
+  "universes": {
+    "active": "sp500",
+    "available": ["sp500", "nasdaq100", "dow30", "mega", "all_common", "all_us"],
+    "default_price_min": 0,
+    "default_price_max": 10000
+  },
+  "settings": {
+    "interval": "1d",
+    "period": "6mo",
+    "update_minutes": 30,
+    "risk_per_trade_percent": 1.0,
+    "account_size": 10000,
+    "min_confidence_to_trade": 70,
+    "enable_short": true,
+    "max_workers": 20,
+    "full_market_fast_mode": true
+  },
+  "strategies": {
+    "use_technical": true,
+    "use_fundamental": false,
+    "use_market_context": true,
+    "use_volume_analysis": true,
+    "use_risk_management": true
+  },
+  "filters": {
+    "price_min": 0,
+    "price_max": 10000,
+    "min_score": 0,
+    "min_volume": 0,
+    "min_vol_ratio": 0,
+    "actions": ["STRONG_BUY", "BUY", "HOLD", "SELL", "STRONG_SELL"],
+    "rsi_min": 0,
+    "rsi_max": 100
+  },
+  "alerts": {
+    "console": true,
+    "save_to_file": true,
+    "dashboard": true
+  }
+}

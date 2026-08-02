@@ -1,0 +1,132 @@
+$VIX: possibly delisted; no price data found  (period=5d)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ADIG.V"}}}
+$ADIG.V: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: AGM.A"}}}
+$AGM.A: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$AKO.A: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$AKO.B: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$BF.B: possibly delisted; no price data found  (period=3mo)
+$BF.A: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$BH.A: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$BIO.B: possibly delisted; no price data found  (period=3mo)
+$BRK.B: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$BRK.A: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$CIG.C: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$CRD.A: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$CRD.B: possibly delisted; no price data found  (period=3mo) (Yahoo error = "No data found, symbol may be delisted")
+$LEN.B: possibly delisted; no price data found  (period=3mo)
+Sector map load skipped: cannot access local variable 'pd' where it is not associated with a value
+
+======================================================================
+FULL MARKET SCAN START: all_common
+Workers: 30, Batch size: 100
+Price filter: $0 - $10000
+======================================================================
+Scanning 5000 tickers from all_common...
+Market Regime: NEUTRAL / CHOPPY
+Progress: 50/5000 (1.0%) | Found: 41 | Rate: 31.0/s | ETA: 2.7min | Last: ABEV
+Progress: 100/5000 (2.0%) | Found: 87 | Rate: 34.0/s | ETA: 2.4min | Last: ADAMO
+Progress: 150/5000 (3.0%) | Found: 133 | Rate: 35.2/s | ETA: 2.3min | Last: AESI
+Progress: 200/5000 (4.0%) | Found: 176 | Rate: 35.2/s | ETA: 2.3min | Last: AGNCL
+Progress: 250/5000 (5.0%) | Found: 220 | Rate: 37.1/s | ETA: 2.1min | Last: AIFU
+Progress: 300/5000 (6.0%) | Found: 264 | Rate: 36.9/s | ETA: 2.1min | Last: ALOVW
+Progress: 350/5000 (7.0%) | Found: 306 | Rate: 37.3/s | ETA: 2.1min | Last: AMPGZ
+Progress: 400/5000 (8.0%) | Found: 354 | Rate: 37.4/s | ETA: 2.1min | Last: ANNA
+Progress: 450/5000 (9.0%) | Found: 396 | Rate: 37.5/s | ETA: 2.0min | Last: APOS
+Progress: 500/5000 (10.0%) | Found: 439 | Rate: 37.7/s | ETA: 2.0min | Last: ARKO
+Progress: 550/5000 (11.0%) | Found: 483 | Rate: 37.9/s | ETA: 2.0min | Last: ARTNA
+Progress: 600/5000 (12.0%) | Found: 531 | Rate: 37.6/s | ETA: 2.0min | Last: ATMP
+Progress: 650/5000 (13.0%) | Found: 580 | Rate: 37.7/s | ETA: 1.9min | Last: AXIA
+Progress: 700/5000 (14.0%) | Found: 626 | Rate: 37.7/s | ETA: 1.9min | Last: BANR
+Progress: 750/5000 (15.0%) | Found: 672 | Rate: 37.7/s | ETA: 1.9min | Last: BCTXZ
+Progress: 800/5000 (16.0%) | Found: 714 | Rate: 37.9/s | ETA: 1.8min | Last: BETA
+Progress: 850/5000 (17.0%) | Found: 756 | Rate: 37.9/s | ETA: 1.8min | Last: BHFAM
+Progress: 900/5000 (18.0%) | Found: 798 | Rate: 38.1/s | ETA: 1.8min | Last: BKR
+Progress: 950/5000 (19.0%) | Found: 843 | Rate: 38.3/s | ETA: 1.8min | Last: BMA
+Progress: 1000/5000 (20.0%) | Found: 888 | Rate: 38.2/s | ETA: 1.7min | Last: BPYPN
+Progress: 1050/5000 (21.0%) | Found: 926 | Rate: 38.4/s | ETA: 1.7min | Last: BSIN
+Progress: 1100/5000 (22.0%) | Found: 976 | Rate: 38.4/s | ETA: 1.7min | Last: BWAY
+Progress: 1150/5000 (23.0%) | Found: 1021 | Rate: 38.3/s | ETA: 1.7min | Last: CAMT
+Progress: 1200/5000 (24.0%) | Found: 1067 | Rate: 38.4/s | ETA: 1.7min | Last: CBT
+Progress: 1250/5000 (25.0%) | Found: 1111 | Rate: 38.4/s | ETA: 1.6min | Last: CDIO
+Progress: 1300/5000 (26.0%) | Found: 1158 | Rate: 38.3/s | ETA: 1.6min | Last: CFFN
+Progress: 1350/5000 (27.0%) | Found: 1205 | Rate: 38.3/s | ETA: 1.6min | Last: CHY
+Progress: 1400/5000 (28.0%) | Found: 1252 | Rate: 38.2/s | ETA: 1.6min | Last: CLFD
+Progress: 1450/5000 (29.0%) | Found: 1300 | Rate: 38.1/s | ETA: 1.6min | Last: CMTG
+Progress: 1500/5000 (30.0%) | Found: 1346 | Rate: 38.1/s | ETA: 1.5min | Last: COHU
+Progress: 1550/5000 (31.0%) | Found: 1392 | Rate: 38.1/s | ETA: 1.5min | Last: CR
+Progress: 1600/5000 (32.0%) | Found: 1434 | Rate: 38.2/s | ETA: 1.5min | Last: CRUS
+Progress: 1650/5000 (33.0%) | Found: 1478 | Rate: 38.1/s | ETA: 1.5min | Last: CTM
+Progress: 1700/5000 (34.0%) | Found: 1525 | Rate: 38.1/s | ETA: 1.4min | Last: CYCU
+Progress: 1750/5000 (35.0%) | Found: 1569 | Rate: 38.0/s | ETA: 1.4min | Last: DBCAU
+Progress: 1800/5000 (36.0%) | Found: 1615 | Rate: 38.1/s | ETA: 1.4min | Last: DG
+Progress: 1850/5000 (37.0%) | Found: 1661 | Rate: 38.0/s | ETA: 1.4min | Last: DMRA
+Progress: 1900/5000 (38.0%) | Found: 1705 | Rate: 38.1/s | ETA: 1.4min | Last: DSC
+Progress: 1950/5000 (39.0%) | Found: 1752 | Rate: 38.1/s | ETA: 1.3min | Last: DX
+Progress: 2000/5000 (40.0%) | Found: 1799 | Rate: 38.0/s | ETA: 1.3min | Last: DYNC
+Progress: 2050/5000 (41.0%) | Found: 1847 | Rate: 38.0/s | ETA: 1.3min | Last: ELDN
+Progress: 2100/5000 (42.0%) | Found: 1894 | Rate: 38.1/s | ETA: 1.3min | Last: ENGS
+Progress: 2150/5000 (43.0%) | Found: 1940 | Rate: 38.0/s | ETA: 1.3min | Last: ESLAW
+Progress: 2200/5000 (44.0%) | Found: 1987 | Rate: 38.0/s | ETA: 1.2min | Last: EURKU
+Progress: 2250/5000 (45.0%) | Found: 2013 | Rate: 38.4/s | ETA: 1.2min | Last: FBIN
+Progress: 2300/5000 (46.0%) | Found: 2030 | Rate: 38.8/s | ETA: 1.2min | Last: FER
+Progress: 2350/5000 (47.0%) | Found: 2039 | Rate: 39.4/s | ETA: 1.1min | Last: FHTX
+Progress: 2400/5000 (48.0%) | Found: 2057 | Rate: 39.9/s | ETA: 1.1min | Last: FLYW
+Progress: 2450/5000 (49.0%) | Found: 2068 | Rate: 40.4/s | ETA: 1.1min | Last: FOA
+Progress: 2500/5000 (50.0%) | Found: 2085 | Rate: 40.8/s | ETA: 1.0min | Last: FTRE
+Progress: 2550/5000 (51.0%) | Found: 2094 | Rate: 41.3/s | ETA: 1.0min | Last: FUN
+Progress: 2600/5000 (52.0%) | Found: 2105 | Rate: 41.8/s | ETA: 1.0min | Last: GEOS
+Progress: 2650/5000 (53.0%) | Found: 2116 | Rate: 42.3/s | ETA: 0.9min | Last: GIX
+Progress: 2700/5000 (54.0%) | Found: 2134 | Rate: 42.7/s | ETA: 0.9min | Last: GMM
+Progress: 2750/5000 (55.0%) | Found: 2149 | Rate: 43.1/s | ETA: 0.9min | Last: GRAB
+Progress: 2800/5000 (56.0%) | Found: 2164 | Rate: 43.5/s | ETA: 0.8min | Last: GSHR
+Progress: 2850/5000 (57.0%) | Found: 2172 | Rate: 44.0/s | ETA: 0.8min | Last: HAIN
+Progress: 2900/5000 (58.0%) | Found: 2187 | Rate: 44.4/s | ETA: 0.8min | Last: HGLB
+Progress: 2950/5000 (59.0%) | Found: 2198 | Rate: 44.9/s | ETA: 0.8min | Last: HMC
+Progress: 3000/5000 (60.0%) | Found: 2209 | Rate: 45.4/s | ETA: 0.7min | Last: HSAI
+Progress: 3050/5000 (61.0%) | Found: 2224 | Rate: 45.8/s | ETA: 0.7min | Last: HTZWW
+Progress: 3100/5000 (62.0%) | Found: 2236 | Rate: 46.2/s | ETA: 0.7min | Last: IBEX
+Progress: 3150/5000 (63.0%) | Found: 2242 | Rate: 46.7/s | ETA: 0.7min | Last: IHG
+Progress: 3200/5000 (64.0%) | Found: 2258 | Rate: 47.1/s | ETA: 0.6min | Last: ING
+Progress: 3250/5000 (65.0%) | Found: 2269 | Rate: 47.5/s | ETA: 0.6min | Last: IPEX
+Progress: 3300/5000 (66.0%) | Found: 2305 | Rate: 47.3/s | ETA: 0.6min | Last: IRMD
+Progress: 3350/5000 (67.0%) | Found: 2348 | Rate: 47.1/s | ETA: 0.6min | Last: ITHA
+Progress: 3400/5000 (68.0%) | Found: 2396 | Rate: 47.0/s | ETA: 0.6min | Last: JONEU
+Progress: 3450/5000 (69.0%) | Found: 2443 | Rate: 46.8/s | ETA: 0.6min | Last: KELYA
+Progress: 3500/5000 (70.0%) | Found: 2486 | Rate: 46.6/s | ETA: 0.5min | Last: KMT
+Progress: 3550/5000 (71.0%) | Found: 2531 | Rate: 46.4/s | ETA: 0.5min | Last: KTN
+Progress: 3600/5000 (72.0%) | Found: 2577 | Rate: 46.3/s | ETA: 0.5min | Last: KWR
+Progress: 3650/5000 (73.0%) | Found: 2620 | Rate: 46.2/s | ETA: 0.5min | Last: LFMD
+Progress: 3700/5000 (74.0%) | Found: 2665 | Rate: 46.0/s | ETA: 0.5min | Last: LITB
+Progress: 3750/5000 (75.0%) | Found: 2711 | Rate: 45.9/s | ETA: 0.5min | Last: LOW
+Progress: 3800/5000 (76.0%) | Found: 2757 | Rate: 45.8/s | ETA: 0.4min | Last: LUCD
+Progress: 3850/5000 (77.0%) | Found: 2804 | Rate: 45.6/s | ETA: 0.4min | Last: MAS
+Progress: 3900/5000 (78.0%) | Found: 2849 | Rate: 45.5/s | ETA: 0.4min | Last: MCRI
+Progress: 3950/5000 (79.0%) | Found: 2894 | Rate: 45.4/s | ETA: 0.4min | Last: MEI
+Progress: 4000/5000 (80.0%) | Found: 2942 | Rate: 45.3/s | ETA: 0.4min | Last: MIND
+Progress: 4050/5000 (81.0%) | Found: 2987 | Rate: 45.2/s | ETA: 0.4min | Last: MLEC
+Progress: 4100/5000 (82.0%) | Found: 3015 | Rate: 45.4/s | ETA: 0.3min | Last: MPWR
+Progress: 4150/5000 (83.0%) | Found: 3024 | Rate: 45.7/s | ETA: 0.3min | Last: MTEN
+Progress: 4200/5000 (84.0%) | Found: 3065 | Rate: 45.7/s | ETA: 0.3min | Last: MYGN
+Progress: 4250/5000 (85.0%) | Found: 3111 | Rate: 45.5/s | ETA: 0.3min | Last: NBRG
+Progress: 4300/5000 (86.0%) | Found: 3155 | Rate: 45.4/s | ETA: 0.3min | Last: NEM
+Progress: 4350/5000 (87.0%) | Found: 3199 | Rate: 45.4/s | ETA: 0.2min | Last: NHS
+Progress: 4400/5000 (88.0%) | Found: 3246 | Rate: 45.2/s | ETA: 0.2min | Last: NOV
+Progress: 4450/5000 (89.0%) | Found: 3293 | Rate: 45.1/s | ETA: 0.2min | Last: NTES
+Progress: 4500/5000 (90.0%) | Found: 3339 | Rate: 45.1/s | ETA: 0.2min | Last: NVNIW
+Progress: 4550/5000 (91.0%) | Found: 3386 | Rate: 44.9/s | ETA: 0.2min | Last: O
+Progress: 4600/5000 (92.0%) | Found: 3429 | Rate: 44.9/s | ETA: 0.1min | Last: OGN
+Progress: 4650/5000 (93.0%) | Found: 3473 | Rate: 44.8/s | ETA: 0.1min | Last: ONON
+Progress: 4700/5000 (94.0%) | Found: 3518 | Rate: 44.7/s | ETA: 0.1min | Last: ORIC
+Progress: 4750/5000 (95.0%) | Found: 3566 | Rate: 44.7/s | ETA: 0.1min | Last: OYSER
+Progress: 4800/5000 (96.0%) | Found: 3613 | Rate: 44.6/s | ETA: 0.1min | Last: PBFS
+Progress: 4850/5000 (97.0%) | Found: 3633 | Rate: 44.8/s | ETA: 0.1min | Last: PEB
+Progress: 4900/5000 (98.0%) | Found: 3644 | Rate: 45.1/s | ETA: 0.0min | Last: PFO
+Progress: 4950/5000 (99.0%) | Found: 3654 | Rate: 45.4/s | ETA: 0.0min | Last: PLPC
+Progress: 5000/5000 (100.0%) | Found: 3671 | Rate: 45.7/s | ETA: 0.0min | Last: PNI
+
+Scan complete in 1.8 minutes
+Successful: 3671 | Failed/filtered: 1329
+Dashboard built with 3671 stocks embedded
+Generated: dashboard/index.html, dashboard/mobile.html, dashboard/standalone.html
+Dashboard rebuilt with embedded data - mobile offline ready
