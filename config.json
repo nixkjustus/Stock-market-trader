@@ -12,7 +12,7 @@
     "AMD"
   ],
   "universes": {
-    "active": "all_common",
+    "active": "sp500",
     "available": [
       "sp500",
       "nasdaq100",
@@ -27,7 +27,7 @@
   "settings": {
     "interval": "1d",
     "period": "6mo",
-    "update_minutes": 30,
+    "update_minutes": 0,
     "risk_per_trade_percent": 1.0,
     "account_size": 10000,
     "min_confidence_to_trade": 70,
