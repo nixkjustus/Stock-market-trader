@@ -78,24 +78,38 @@ class FullMarketScanner:
                 except:
                     pass
             
+            import math
+            def cf(x):
+                try:
+                    if x is None: return None
+                    # handle pandas NA, numpy nan, inf
+                    if isinstance(x, float) and (math.isnan(x) or math.isinf(x)):
+                        return None
+                    fx = float(x)
+                    if math.isnan(fx) or math.isinf(fx):
+                        return None
+                    return fx
+                except:
+                    return None
+
             return {
                 "ticker": ticker,
-                "price": float(price),
+                "price": cf(price),
                 "action": tech_result['action'],
                 "final_score": int(final_score),
                 "confidence": int(confidence),
-                "rsi": float(tech_result['indicators']['RSI']) if tech_result['indicators']['RSI'] else None,
-                "volume_ratio": float(tech_result['indicators']['Vol_Ratio']) if tech_result['indicators']['Vol_Ratio'] else None,
-                "atr": float(atr),
-                "ema_9": float(tech_result['indicators']['EMA_9']),
-                "ema_21": float(tech_result['indicators']['EMA_21']),
-                "sma_200": float(tech_result['indicators']['SMA_200']),
-                "bb_position": float(tech_result['indicators']['BB_Position']) if tech_result['indicators']['BB_Position'] else None,
-                "vwap": float(tech_result['indicators']['VWAP']),
-                "adx": float(tech_result['indicators']['ADX']) if tech_result['indicators']['ADX'] else None,
-                "volume": volume,
+                "rsi": cf(tech_result['indicators']['RSI']),
+                "volume_ratio": cf(tech_result['indicators']['Vol_Ratio']),
+                "atr": cf(atr),
+                "ema_9": cf(tech_result['indicators']['EMA_9']),
+                "ema_21": cf(tech_result['indicators']['EMA_21']),
+                "sma_200": cf(tech_result['indicators']['SMA_200']),
+                "bb_position": cf(tech_result['indicators']['BB_Position']),
+                "vwap": cf(tech_result['indicators']['VWAP']),
+                "adx": cf(tech_result['indicators']['ADX']),
+                "volume": cf(volume),
                 "sector": sector,
-                "market_cap": market_cap,
+                "market_cap": cf(market_cap) if market_cap else None,
                 "reasons": tech_result['reasons'][:6],
                 "signals": tech_result['signals'],
                 "risk_plan": risk_plan,
